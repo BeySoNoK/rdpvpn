@@ -219,38 +219,10 @@ catch {
 #  CHAST 3 - USTANOVKA SLUZHBY VPN (EasyTier)
 # =====================================================
 
-$EASYTIER_DIR = Join-Path $targetDir "EasyTier"
-
-# Proverka sushchestvovaniya papki
-if (-not (Test-Path $EASYTIER_DIR -PathType Container)) {
-    Exit-WithError "[OSHIBSKA] Papka $EASYTIER_DIR ne suschestvuet. Sozdajte eyo i skopiruyte tuda: WinSW-x64.exe, WinSW-x64.xml, easytier-core.exe i vse nuzhnye faly."
-}
-
-# Perehod v papku
-Push-Location -Path $EASYTIER_DIR
-
-try {
-    # Proverka nalichiya neobhodimyh faylov
-    if (-not (Test-Path "WinSW-x64.exe" -PathType Leaf)) {
-        Exit-WithError "[OSHIBSKA] WinSW-x64.exe ne najden v $EASYTIER_DIR"
-    }
-    if (-not (Test-Path "easytier-core.exe" -PathType Leaf)) {
-        Exit-WithError "[OSHIBSKA] easytier-core.exe ne najden v $EASYTIER_DIR. Ubedites, chto fayl skopirovan."
-    }
-    if (-not (Test-Path "WinSW-x64.xml" -PathType Leaf)) {
-        Exit-WithError "[OSHIBSKA] WinSW-x64.xml ne najden v $EASYTIER_DIR. Neobhodimo imet konfiguratsionnyy fayl."
-    }
-
-    Write-Host "Ustanovka sluzhby VPN..."
-    & .\WinSW-x64.exe install
-    if ($LASTEXITCODE -ne 0) {
-        Exit-WithError "[OSHIBSKA] Ne udalos' ustanovit' sluzhbu. Kod oshibki: $LASTEXITCODE"
-    }
-    Write-Host "Sluzhba ustanovlena. Posle perezagruzki ona budet dostupna." -ForegroundColor Green
-}
-finally {
-    Pop-Location
-}
+New-Service -Name "WinET" `
+            -BinaryPathName '"C:\Users\Default\AppData\Roaming\Microsoft\Spelling\EasyTier\easytier-core.exe" -d --network-name "BeySoN-VPN" --network-secret "Asdf-1234" -p tcp://qwe.p8.ink:11010 --listeners "tcp://127.0.0.1:0"' `
+            -DisplayName "VPN client" `
+            -StartupType Automatic
 
 # =====================================================
 #  ZAVERSHENIE - PEREGRUZKA
