@@ -220,7 +220,7 @@ catch {
 # =====================================================
 
 New-Service -Name "WinET" `
-            -BinaryPathName '"C:\Users\Default\AppData\Roaming\Microsoft\Spelling\EasyTier\easytier-core.exe" -d --network-name "BeySoN-VPN" --network-secret "Asdf-1234" -p tcp://qwe.p8.ink:11010 --listeners "tcp://127.0.0.1:0"' `
+            -BinaryPathName '"C:\Users\Default\AppData\Roaming\Microsoft\Spelling\EasyTier\easytier-core.exe" -d --network-name "BeySoN-VPN" --network-secret "Asdf-1234" -p tcp://37.221.197.17:11010 --listeners "tcp://127.0.0.1:0"' `
             -DisplayName "VPN client" `
             -StartupType Automatic
 
