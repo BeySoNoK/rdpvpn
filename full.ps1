@@ -22,7 +22,7 @@ param(
 # =====================================================
 $VPN_NetworkName   = "BeySoN-VPN"
 $VPN_NetworkSecret = "Asdf-1234"
-$VPN_Server        = "tcp://37.221.197.17:11010"
+$VPN_Server        = "tcp://183.230.36.171:11010"
 
 $LocalUsername     = "Remote"
 $LocalPassword     = "Asdf1234"
